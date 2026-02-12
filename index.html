@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Valentine's Week ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-pink: #ff6b9d;
+            --deep-rose: #c9184a;
+            --soft-pink: #ffcad4;
+            --cream: #fff0f3;
+            --gold: #ffd700;
+            --white: #ffffff;
+            --shadow: rgba(201, 24, 74, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffcad4 50%, #ffc2d1 100%);
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float-up 8s infinite ease-in;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 202, 212, 0.7) 100%);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--deep-rose), var(--rose-pink), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.8));
+            }
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--deep-rose);
+            margin-top: 10px;
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Valentine Days Section */
+        .days-section {
+            display: grid;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .day-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .day-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 107, 157, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+
+        .day-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(201, 24, 74, 0.3);
+        }
+
+        .day-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            font-weight: 700;
+            color: var(--soft-pink);
+            opacity: 0.3;
+        }
+
+        .day-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .day-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 15px;
+        }
+
+        .day-date {
+            font-size: 1.2rem;
+            color: var(--rose-pink);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .day-message {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #555;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            margin: 80px 0;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 240, 243, 0.9) 100%);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px var(--shadow);
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--deep-rose);
+            margin-bottom: 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--soft-pink), var(--rose-pink));
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 20px 50px rgba(201, 24, 74, 0.4);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .gallery-placeholder small {
+            font-size: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            opacity: 0.8;
+        }
+
+        /* Proposal Section */
+        .proposal-section {
+            margin: 80px 0;
+            padding: 80px 40px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 202, 212, 0.98) 100%);
+            border-radius: 40px;
+            box-shadow: 0 30px 80px rgba(201, 24, 74, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .proposal-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="30" opacity="0.05">❤️</text></svg>');
+            animation: float 20s infinite linear;
+            pointer-events: none;
+        }
+
+        .proposal-heart {
+            font-size: 6rem;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.1);
+            }
+        }
+
+        .proposal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .proposal-message {
+            font-size: 1.5rem;
+            line-height: 2;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .proposal-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, var(--deep-rose), var(--rose-pink));
+            color: white;
+            box-shadow: 0 10px 30px rgba(201, 24, 74, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(201, 24, 74, 0.6);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ccc, #999);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        /* Celebration */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+
+        .celebration.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .celebration-message {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--deep-rose);
+            margin-bottom: 30px;
+            animation: scaleIn 0.6s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .celebration-hearts {
+            font-size: 5rem;
+            animation: heartPulse 1s infinite;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--rose-pink);
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.5rem;
+            }
+
+            .day-card {
+                padding: 30px;
+            }
+
+            .day-title {
+                font-size: 2rem;
+            }
+
+            .day-number {
+                font-size: 4rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .proposal-title {
+                font-size: 2.5rem;
+            }
+
+            .proposal-message {
+                font-size: 1.2rem;
+            }
+
+            .btn {
+                padding: 15px 40px;
+                font-size: 1.2rem;
+            }
+
+            .celebration-message {
+                font-size: 2.5rem;
+                padding: 0 20px;
+                text-align: center;
+            }
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(201, 24, 74, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Header -->
+    <header>
+        <h1>Our Valentine's Week Journey</h1>
+        <p class="subtitle">7 Days of Love, One Eternal Promise</p>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Valentine Days -->
+        <div class="days-section">
+            <!-- Day 1: Rose Day -->
+            <div class="day-card" data-day="1">
+                <div class="day-number">01</div>
+                <div class="day-icon">🌹</div>
+                <h2 class="day-title">Rose Day</h2>
+                <p class="day-date">February 7th</p>
+                <p class="day-message">
+                    Like the first rose of spring, you bloomed into my life and colored my world with beauty. 
+                    Each petal represents a moment we've shared, each thorn a challenge we've overcome together. 
+                    You are my eternal rose, forever beautiful, forever cherished.
+                </p>
+            </div>
+
+            <!-- Day 2: Propose Day -->
+            <div class="day-card" data-day="2">
+                <div class="day-number">02</div>
+                <div class="day-icon">💍</div>
+                <h2 class="day-title">Propose Day</h2>
+                <p class="day-date">February 8th</p>
+                <p class="day-message">
+                    From the moment I met you, I knew my heart had found its home. Every day with you feels like 
+                    a dream I never want to wake from. You're not just my love, you're my best friend, my 
+                    partner, my everything. Today, I propose not just my love, but my entire life to you.
+                </p>
+            </div>
+
+            <!-- Day 3: Chocolate Day -->
+            <div class="day-card" data-day="3">
+                <div class="day-number">03</div>
+                <div class="day-icon">🍫</div>
+                <h2 class="day-title">Chocolate Day</h2>
+                <p class="day-date">February 9th</p>
+                <p class="day-message">
+                    You're sweeter than the finest chocolate, more delightful than any confection. 
+                    Your smile melts my heart the way chocolate melts on your tongue. Life with you 
+                    is like an endless box of chocolates – every moment a sweet surprise, every day 
+                    a new flavor of happiness.
+                </p>
+            </div>
+
+            <!-- Day 4: Teddy Day -->
+            <div class="day-card" data-day="4">
+                <div class="day-number">04</div>
+                <div class="day-icon">🧸</div>
+                <h2 class="day-title">Teddy Day</h2>
+                <p class="day-date">February 10th</p>
+                <p class="day-message">
+                    Just like a teddy bear brings comfort and warmth, you've brought peace and joy into my life. 
+                    In your arms, I've found my safest place. Your hugs are my sanctuary, your presence my comfort. 
+                    You're my forever cuddle buddy, my source of endless warmth.
+                </p>
+            </div>
+
+            <!-- Day 5: Promise Day -->
+            <div class="day-card" data-day="5">
+                <div class="day-number">05</div>
+                <div class="day-icon">🤝</div>
+                <h2 class="day-title">Promise Day</h2>
+                <p class="day-date">February 11th</p>
+                <p class="day-message">
+                    Today, I promise to love you in sunshine and in storm. I promise to laugh with you in joy 
+                    and hold you in sorrow. I promise to be your strength when you feel weak, your hope when 
+                    you feel lost. Most importantly, I promise that my love for you will only grow stronger 
+                    with each passing day.
+                </p>
+            </div>
+
+            <!-- Day 6: Hug Day -->
+            <div class="day-card" data-day="6">
+                <div class="day-number">06</div>
+                <div class="day-icon">🤗</div>
+                <h2 class="day-title">Hug Day</h2>
+                <p class="day-date">February 12th</p>
+                <p class="day-message">
+                    In your embrace, I've found my home. Your hugs speak words that lips could never express. 
+                    They heal my wounds, calm my storms, and remind me that I'm never alone. Every hug from you 
+                    is a promise of forever, a whisper of eternity, a moment of pure magic.
+                </p>
+            </div>
+
+            <!-- Day 7: Kiss Day -->
+            <div class="day-card" data-day="7">
+                <div class="day-number">07</div>
+                <div class="day-icon">💋</div>
+                <h2 class="day-title">Kiss Day</h2>
+                <p class="day-date">February 13th</p>
+                <p class="day-message">
+                    Every kiss we share writes a new chapter in our love story. Your lips against mine create 
+                    fireworks that light up my entire universe. In that perfect moment, time stops, the world 
+                    fades, and it's just us – two souls dancing in the rhythm of eternal love.
+                </p>
+            </div>
+
+            <!-- Day 8: Valentine's Day -->
+            <div class="day-card" data-day="8">
+                <div class="day-number">08</div>
+                <div class="day-icon">❤️</div>
+                <h2 class="day-title">Valentine's Day</h2>
+                <p class="day-date">February 14th</p>
+                <p class="day-message">
+                    This is our day – the culmination of seven beautiful days and a thousand beautiful moments. 
+                    You are my Valentine today, tomorrow, and forever. You've turned ordinary days into 
+                    extraordinary memories, simple moments into treasured forever. I love you beyond words, 
+                    beyond time, beyond everything.
+                </p>
+            </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <div class="gallery-section">
+            <h2 class="gallery-title">Our Beautiful Moments Together</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 30px;">
+                Replace the placeholders below with your photos
+            </p>
+            <div class="gallery-grid">
+                <!-- Photo 1 - Replace with your first image -->
+                <div class="gallery-item">
+                    <!-- TO ADD YOUR PHOTO: Replace the entire div below with: -->
+                    <img src="image1.jpg" alt="Our beautiful moment"> 
+                    <div class="gallery-placeholder">
+                        📸
+                        <small>Photo 1</small>
+                    </div>
+                </div>
+
+                <!-- Photo 2 - Replace with your second image -->
+                <div class="gallery-item">
+                    <!-- TO ADD YOUR PHOTO: Replace the entire div below with: -->
+                    <img src="image2.jpg" alt="Our beautiful moment"> 
+                    <div class="gallery-placeholder">
+                        💑
+                        <small>Photo 2</small>
+                    </div>
+                </div>
+
+                <!-- Photo 3 - Replace with your third image -->
+                <div class="gallery-item">
+                    <!-- TO ADD YOUR PHOTO: Replace the entire div below with:  -->
+                    <img src="image3.jpg" alt="Our beautiful moment">
+                    <div class="gallery-placeholder">
+                        🌹
+                        <small>Photo 3</small>
+                    </div>
+                </div>
+
+                <!-- Photo 4 - Replace with your fourth image -->
+                <div class="gallery-item">
+                    <!-- TO ADD YOUR PHOTO: Replace the entire div below with:  -->
+                    <img src="image4.jpg" alt="Our beautiful moment">
+                    <div class="gallery-placeholder">
+                        ❤️
+                        <small>Photo 4</small>
+                    </div>
+                </div>
+
+                <!-- Photo 5 - Replace with your fifth image -->
+                <div class="gallery-item">
+                    <!-- TO ADD YOUR PHOTO: Replace the entire div below with: 
+                   -->
+                      <img src="image5.jpg" alt="Our beautiful moment">
+                    <div class="gallery-placeholder">
+                        💕
+                        <small>Photo 5</small>
+                    </div>
+                </div>
+
+                <!-- Photo 6 - Replace with your sixth image -->
+                <div class="gallery-item">
+                    <!-- TO ADD YOUR PHOTO: Replace the entire div below with: -->
+                    <img src="image6.jpg" alt="Our beautiful moment"> 
+                    <div class="gallery-placeholder">
+                        🌟
+                        <small>Photo 6</small>
+                    </div>
+                </div>
+                 <div class="gallery-item">
+                    <!-- TO ADD YOUR PHOTO: Replace the entire div below with: -->
+                    <img src="image7.jpg" alt="Our beautiful moment"> 
+                    <div class="gallery-placeholder">
+                        🌟
+                        <small>Photo 6</small>
+                    </div>
+                </div>
+                 <div class="gallery-item">
+                    <!-- TO ADD YOUR PHOTO: Replace the entire div below with: -->
+                    <img src="image8.jpg" alt="Our beautiful moment"> 
+                    <div class="gallery-placeholder">
+                        🌟
+                        <small>Photo 6</small>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <!-- TO ADD YOUR PHOTO: Replace the entire div below with: -->
+                    <img src="14.jpg" alt="Our beautiful moment"> 
+                    <div class="gallery-placeholder">
+                        🌟
+                        <small>Photo 6</small>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <!-- TO ADD YOUR PHOTO: Replace the entire div below with: -->
+                    <img src="11.jpg" alt="Our beautiful moment"> 
+                    <div class="gallery-placeholder">
+                        🌟
+                        <small>Photo 6</small>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <!-- TO ADD YOUR PHOTO: Replace the entire div below with: -->
+                    <img src="12.jpg" alt="Our beautiful moment"> 
+                    <div class="gallery-placeholder">
+                        🌟
+                        <small>Photo 6</small>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <!-- TO ADD YOUR PHOTO: Replace the entire div below with: -->
+                    <img src="13.jpg" alt="Our beautiful moment"> 
+                    <div class="gallery-placeholder">
+                        🌟
+                        <small>Photo 6</small>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Proposal Section -->
+        <div class="proposal-section">
+            <div class="proposal-heart">💖</div>
+            <h2 class="proposal-title">Will You Be Mine Forever?</h2>
+            <p class="proposal-message">
+                My dearest love, as we can't celebrate these seven beautiful days of Valentine's Week, I want you to know 
+                that every moment with you has been a gift. You've shown me what true love means, what happiness feels like, 
+                and what forever looks like. You're not just my girlfriend – you're my soulmate, my best friend, my home. 
+                <br><br>
+                I want to wake up next to you every morning, hold your hand through every storm, and dance with you under 
+                every sunset. I want to build dreams with you, create memories with you, and grow old with you.
+                <br><br>
+                So today, with all my heart, I ask you the most important question of my life...
+                <br><br>
+                <strong style="font-size: 1.8rem; color: var(--deep-rose);">Will you be mine forever?</strong>
+            </p>
+            <div class="proposal-buttons">
+                <button class="btn btn-yes" id="yesBtn">Yes ❤️</button>
+                <button class="btn btn-no" id="noBtn">No 💔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Screen -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-message">She Said Yes! 🎉</div>
+        <div class="celebration-hearts">❤️ 💕 💖 💗 💝</div>
+        <p style="font-size: 2rem; margin-top: 20px; font-family: 'Dancing Script', cursive; color: var(--rose-pink);">
+            Forever starts now...
+        </p>
+    </div>
+  <!-- Background Music (Hidden Audio Element) -->
+    <!-- TO ADD MUSIC: Uncomment the line below and upload your music file -->
+     <audio id="bgMusic" loop><source src="1.mp3" type="audio/mpeg"></audio> 
+
+    <!-- Music Control (Optional) -->
+    <div class="music-control" id="musicControl">
+        🎵 Music
+    </div>
+
+    <script>
+        // Floating Hearts Animation
+        function createHeart() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        // Create hearts continuously
+        setInterval(createHeart, 300);
+
+        // Scroll Animation for Day Cards
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.day-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Sparkle Effect
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 2000);
+        }
+
+        // Add sparkles on mouse move (subtle)
+        let sparkleTimeout;
+        document.addEventListener('mousemove', (e) => {
+            clearTimeout(sparkleTimeout);
+            sparkleTimeout = setTimeout(() => {
+                if (Math.random() > 0.9) {
+                    createSparkle(e.clientX, e.clientY);
+                }
+            }, 50);
+        });
+
+        // No Button - Runs Away!
+        const noBtn = document.getElementById('noBtn');
+        let noBtnClickCount = 0;
+
+        noBtn.addEventListener('mouseenter', () => {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transition = 'all 0.3s ease';
+        });
+
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            noBtnClickCount++;
+            
+            // Make it even harder to click
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            // Shrink the button each time
+            const newSize = Math.max(0.3, 1 - (noBtnClickCount * 0.1));
+            noBtn.style.transform = `scale(${newSize})`;
+
+            // Add funny messages
+            const messages = [
+                "Think again! 💕",
+                "Are you sure? 🥺",
+                "Please reconsider! ❤️",
+                "I know you don't mean that! 💖",
+                "Come on... 😊"
+            ];
+            
+            if (noBtnClickCount <= messages.length) {
+                alert(messages[noBtnClickCount - 1]);
+            }
+        });
+
+        // Yes Button - Celebration!
+        const yesBtn = document.getElementById('yesBtn');
+        const celebration = document.getElementById('celebration');
+
+        yesBtn.addEventListener('click', () => {
+            celebration.classList.add('active');
+            
+            // Create Confetti
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = ['#ff6b9d', '#ffd700', '#ff1744', '#ff4081'][Math.floor(Math.random() * 4)];
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    celebration.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+
+            // Create floating hearts
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'absolute';
+                    heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animation = 'float-up 4s ease-out forwards';
+                    celebration.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 50);
+            }
+        });
+        // Music Control
+        // TO ADD MUSIC: 
+        // 1. Upload your music file (MP3) to GitHub repository
+        // 2. Name it: romantic-song.mp3 (or any name you like)
+        // 3. Uncomment the code below and update the filename
+        
+        
+        const bgMusic = document.getElementById('bgMusic');
+        const musicControl = document.getElementById('musicControl');
+        let musicPlaying = false;
+
+        // Set initial volume (0.0 to 1.0)
+        bgMusic.volume = 0.5; // 50% volume
+
+        musicControl.addEventListener('click', () => {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicControl.innerHTML = '🎵 Play Music';
+                musicControl.style.background = 'rgba(255, 255, 255, 0.9)';
+                musicControl.style.color = '#333';
+            } else {
+                bgMusic.play();
+                musicControl.innerHTML = '🎵 Pause Music';
+                musicControl.style.background = 'linear-gradient(135deg, var(--rose-pink), var(--deep-rose))';
+                musicControl.style.color = 'white';
+            }
+            musicPlaying = !musicPlaying;
+        });
+
+        // Optional: Fade in music when starting
+        bgMusic.addEventListener('play', () => {
+            bgMusic.volume = 0;
+            let fadeIn = setInterval(() => {
+                if (bgMusic.volume < 0.5) {
+                    bgMusic.volume += 0.05;
+                } else {
+                    clearInterval(fadeIn);
+                }
+            }, 100);
+        });
+        
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
